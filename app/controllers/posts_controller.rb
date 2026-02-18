@@ -12,7 +12,7 @@ class PostsController < ApplicationController
 
     # Αναζήτηση με λέξη-κλειδί
     if params[:q].present?
-      @posts = @posts.where("title ILIKE ? OR content ILIKE ?", 
+      @posts = @posts.where("title ILIKE ? OR content ILIKE ?",
         "%#{params[:q]}%", "%#{params[:q]}%")
     end
   end

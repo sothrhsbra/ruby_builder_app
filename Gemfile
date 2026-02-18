@@ -17,9 +17,9 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
-gem 'devise'
-gem 'omniauth-google-oauth2'
-gem 'omniauth-facebook'
+gem "devise"
+gem "omniauth-google-oauth2"
+gem "omniauth-facebook"
 
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]

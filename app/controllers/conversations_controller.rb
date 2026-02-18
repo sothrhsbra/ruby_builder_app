@@ -14,7 +14,7 @@ class ConversationsController < ApplicationController
   conversation = Conversation
     .joins(:conversation_users)
     .where(is_group: false)
-    .where(conversation_users: { user_id: [current_user.id, other_user.id] })
+    .where(conversation_users: { user_id: [ current_user.id, other_user.id ] })
     .group("conversations.id")
     .having("COUNT(conversation_users.user_id) = 2")
     .first
@@ -29,7 +29,7 @@ class ConversationsController < ApplicationController
   redirect_to conversation_path(conversation)
 end
 
-  
+
   def create_group
   @conversation = Conversation.create!(is_group: true)
 

@@ -3,7 +3,7 @@
 
 #   def create
 #     @conversation = Conversation.find(params[:conversation_id])
-    
+
 #     @message = @conversation.messages.build(message_params)
 #     @message.user = current_user
 
@@ -50,7 +50,7 @@ class MessagesController < ApplicationController
       )
 
       # 🔔 Δημιουργία notification για ΟΛΟΥΣ εκτός απο τον sender
-      (@conversation.users - [current_user]).each do |user|
+      (@conversation.users - [ current_user ]).each do |user|
         notification = Notification.create!(
           user: user,
           message: "Νέο μήνυμα από #{current_user.name || current_user.email}"
