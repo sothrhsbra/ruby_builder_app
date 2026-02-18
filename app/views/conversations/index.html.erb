@@ -1,0 +1,23 @@
+<h1>Συζητήσεις</h1>
+
+<% if @conversations.any? %>
+  <ul>
+    <% @conversations.each do |conv| %>
+      <li>
+        <% if conv.is_group %>
+          <strong>Ομάδα:</strong>
+          <%= link_to "Μπες", conversation_path(conv) %>
+          | Μέλη: <%= conv.users.map { |u| u.name.presence || u.email }.join(", ") %>
+        <% else %>
+          <strong>Προσωπική συνομιλία:</strong>
+          <%= link_to "Μπες", conversation_path(conv) %>
+          | Μεταξύ <%= conv.users.map { |u| u.name.presence || u.email }.join(" και ") %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Δεν έχετε καμία συνομιλία ακόμα.</p>
+<% end %>
+
+<%= link_to "Δημιουργία νέας ομάδας", new_conversation_path %>

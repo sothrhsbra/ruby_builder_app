@@ -1,0 +1,15 @@
+<h2>Όλοι οι Χρήστες</h2>
+
+<% @users.each do |user| %>
+  <div style="margin-bottom: 10px;">
+    <strong><%= user.name %></strong>
+
+    <% unless current_user.added_contacts.include?(user) %>
+      <%= button_to "Προσθήκη στις Επαφές",
+            contacts_path(contact_user_id: user.id),
+            method: :post %>
+    <% else %>
+      <span>Ήδη επαφή</span>
+    <% end %>
+  </div>
+<% end %>

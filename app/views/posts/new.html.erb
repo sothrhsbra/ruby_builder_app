@@ -1,0 +1,45 @@
+<h1>Δημιουργία Νέου Post</h1>
+
+<%= form_with model: @post, local: true do |f| %>
+
+  <% if @post.errors.any? %>
+    <div style="color:red;">
+      <h3>Υπήρξαν σφάλματα:</h3>
+      <ul>
+        <% @post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, "Τίτλος" %><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :content, "Περιεχόμενο" %><br>
+    <%= f.text_area :content, rows: 6 %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :category_id, "Κατηγορία" %><br>
+    <%= f.collection_select :category_id, @categories, :id, :name, prompt: "Επιλέξτε κατηγορία" %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.submit "Δημιουργία Post" %>
+  </div>
+
+<% end %>
+
+<br>
+
+<%= link_to "⬅ Επιστροφή", posts_path %>

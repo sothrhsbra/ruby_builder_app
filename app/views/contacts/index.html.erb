@@ -1,0 +1,33 @@
+<h2>Οι Επαφές Μου</h2>
+
+
+<% if @contacts.any? %>
+  <% @contacts.each do |contact| %>
+    <div style="margin-bottom: 10px;">
+    <strong><%= contact.name %></strong>
+
+    <%= button_to "Συζήτηση",
+    conversations_path(user_id: contact.id),
+    method: :post %>
+
+    <%= button_to "Αφαίρεση",
+          contact_path(contact.id),
+          method: :delete %>
+  </div>
+  <% end %>
+<% else %>
+  <p>Δεν έχετε ακόμα επαφές. Προσθέστε νέους χρήστες!</p>
+<% end %>
+
+<h2>Προσθήκη νέου χρήστη</h2>
+
+<% if @users.any? %>
+  <% @users.each do |user| %>
+    <p>
+      <%= user.name.presence || user.email %>
+      <%= button_to "Πρόσθεσε στις επαφές", contacts_path(contact_user_id: user.id), method: :post %>
+    </p>
+  <% end %>
+<% else %>
+  <p>Δεν υπάρχουν άλλοι χρήστες.</p>
+<% end %>

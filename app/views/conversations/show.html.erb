@@ -1,0 +1,16 @@
+<h2>Συνομιλία</h2>
+
+<p>Μέλη: <%= @conversation.users.map { |u| u.name.presence || u.email }.join(", ") %></p>
+
+<div id="messages" data-conversation-id="<%= @conversation.id %>" style="max-height:400px; overflow-y:auto;">
+  <% @conversation.messages.each do |msg| %>
+    <%= render partial: "messages/message", locals: { message: msg } %>
+  <% end %>
+</div>
+
+<%= form_with model: [@conversation, Message.new], local: true do |f| %>
+  <%= f.text_area :content, placeholder: "Γράψε μήνυμα..." %>
+  <%= f.submit "Στείλε" %>
+<% end %>
+
+

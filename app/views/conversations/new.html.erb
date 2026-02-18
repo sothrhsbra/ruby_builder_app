@@ -1,0 +1,17 @@
+<h3>Δημιουργία Ομάδας</h3>
+
+<% available_users = User.where.not(id: current_user.id) %>
+
+<% if available_users.any? %>
+  <%= form_with url: create_group_conversations_path do %>
+    <% available_users.each do |user| %>
+      <div>
+        <%= check_box_tag "user_ids[]", user.id %>
+        <%= user.name %>
+      </div>
+    <% end %>
+    <%= submit_tag "Δημιουργία Ομάδας" %>
+  <% end %>
+<% else %>
+  <p>Δεν υπάρχουν άλλοι χρήστες για να δημιουργήσετε ομάδα.</p>
+<% end %>
